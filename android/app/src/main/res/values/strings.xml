@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Cricket Strategy</string>
+    <string name="title_activity_main">Cricket Strategy</string>
+    <string name="package_name">com.cricketstrategy.app</string>
+    <string name="custom_url_scheme">com.cricketstrategy.app</string>
+</resources>

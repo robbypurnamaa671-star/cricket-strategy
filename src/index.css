@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-gold: #f2b33d;
+  --color-danger: #ef4444;
+  --color-warn: #f59e0b;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root {
+  --c-bg: #f2f5f1;
+  --c-surface: #ffffff;
+  --c-surface-2: #e9efe8;
+  --c-line: #d5ded6;
+  --c-ink: #0e1d15;
+  --c-muted: #5a6b60;
+  --c-accent: #15803d;
+  --c-accent-ink: #ffffff;
+  --c-accent-soft: #dcfce7;
+  --grass-1: #3f8a47;
+  --grass-2: #3a8142;
+  --sat: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --sab: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --sal: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+  --sar: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #0a1712;
+  --c-surface: #10221a;
+  --c-surface-2: #163024;
+  --c-line: #1f3b2d;
+  --c-ink: #e7efe9;
+  --c-muted: #8ea597;
+  --c-accent: #34c46a;
+  --c-accent-ink: #06200f;
+  --c-accent-soft: #143a25;
+  --grass-1: #1f5c2c;
+  --grass-2: #1c5528;
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea,
+select {
+  user-select: text;
+  -webkit-user-select: text;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  cursor: pointer;
+}
+
+.pt-safe {
+  padding-top: var(--sat);
+}
+.pb-safe {
+  padding-bottom: var(--sab);
+}
+.px-safe {
+  padding-left: var(--sal);
+  padding-right: var(--sar);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-sheet {
+  animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.anim-fade {
+  animation: fade-in 0.16s ease-out;
+}
+.anim-pop {
+  animation: pop-in 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-sheet,
+  .anim-fade,
+  .anim-pop {
+    animation: none;
+  }
+}
+
+/* field */
+.field-svg {
+  touch-action: none;
+}
+.marker {
+  cursor: grab;
+}
+.marker:active {
+  cursor: grabbing;
+}

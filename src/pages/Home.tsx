@@ -1,6 +1,7 @@
-import { BookOpen, ChevronRight, ClipboardList, Crosshair, Plus, Settings as Cog, Swords, Target, Users, X } from 'lucide-react'
+import { BookOpen, ChevronRight, ClipboardList, Plus, Settings as Cog, Swords, Target, Users, X } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import { FormationThumb } from '../components/FormationCard'
+import { Logo } from '../components/Logo'
 import { Badge, Button, Card, Empty, IconButton, Page, Section } from '../components/ui'
 import { createMatchPlan } from '../lib/actions'
 import { formatShort } from '../lib/cricket'
@@ -20,7 +21,7 @@ export default function Home() {
 
   return (
     <Page
-      title={<span className="flex items-center gap-2"><Crosshair size={20} className="text-accent" />Cricket Strategy</span>}
+      title={<span className="flex items-center gap-2"><Logo size={28} />Cricket Strategy</span>}
       actions={<IconButton label="Settings" onClick={() => nav('/settings')}><Cog size={21} /></IconButton>}
     >
       {!d.prefs.onboarded && (

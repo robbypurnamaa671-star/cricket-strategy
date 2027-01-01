@@ -118,7 +118,7 @@ All of these can be edited in Settings, because leagues differ. The rules page a
 - `windowSoftInputMode="adjustResize"` keeps text fields above the keyboard.
 - Edge-to-edge is handled by the core SystemBars plugin (`insetsHandling: 'css'`), and the CSS uses `--safe-area-inset-*` with `env()` fallbacks. The status bar icons follow the theme.
 - Back button: it closes the open sheet or dialog first, then goes back, then returns to Home from a top-level tab, then exits.
-- Icons (adaptive, with a dark background) and the splash screen were generated from `resources/` with `npx @capacitor/assets generate --android`.
+- Icons (adaptive, with a dark background) and the splash screen were generated from `resources/` with `npx @capacitor/assets generate --android`. The full-screen opening artwork is `public/splash.webp`, shown by `index.html` and faded out by `src/splash.ts` (Android 12+ only allows an icon in the system splash).
 - No APK was built in the development container because the Android SDK download host is blocked there. Build it in Android Studio.
 
 ## Not included
